@@ -7,7 +7,7 @@
 <p align="center">
 <a href="https://pepy.tech/project/portpy"><img src="https://static.pepy.tech/personalized-badge/portpy?period=total&units=international_system&left_color=grey&right_color=blue&left_text=total%20downloads" alt="Total downloads"></a>
 <a href="https://pepy.tech/project/portpy"><img src="https://static.pepy.tech/personalized-badge/portpy?period=month&units=international_system&left_color=grey&right_color=blue&left_text=monthly%20downloads" alt="Monthly downloads"></a>
-<a href="#citing-portpy"><img src="https://img.shields.io/badge/paper-NeurIPS%202026-b31b1b" alt="NeurIPS 2026"></a>
+<a href="https://github.com/PortPy-Project/PortPy/releases/download/neurips2026-paper/NeurIPS_PortPy.pdf"><img src="https://img.shields.io/badge/NeurIPS%202026-preprint%20PDF-b31b1b" alt="NeurIPS 2026 preprint (PDF)"></a>
   <a href="https://portpy-project.github.io/portpy.github.io/"><img src="https://img.shields.io/badge/docs-website-4051b5" alt="Documentation"></a>
   <a href="https://huggingface.co/datasets/PortPy-Project/PortPy_Dataset"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-PortPy__Dataset-yellow" alt="Hugging Face dataset"></a>
    
@@ -19,8 +19,10 @@
   <a href="#examples">Examples</a> ·
   <a href="#portpyai-benchmark">PortPy.AI benchmark</a> ·
   <a href="#data">Data</a> ·
-  <a href="#citing-portpy">Paper</a>
+  <a href="https://github.com/PortPy-Project/PortPy/releases/download/neurips2026-paper/NeurIPS_PortPy.pdf">Paper</a>
 </p>
+
+<p align="center">📄 <b>New:</b> our NeurIPS 2026 paper, <em>PortPy.AI: A Benchmark for AI and Optimization in Cancer Radiotherapy Planning</em>, is now available as a <a href="https://github.com/PortPy-Project/PortPy/releases/download/neurips2026-paper/NeurIPS_PortPy.pdf">preprint</a>.</p>
 
 <img src="./images/PortPy_Linac_intro.gif" align="right" width="38%" alt="A linear accelerator rotates around a patient while the multi-leaf collimator shapes the beam to the tumor">
 
@@ -163,7 +165,7 @@ AI-based treatment planning has shown real promise, but progress has been slowed
 obstacles: training data that is small, private and cannot be shared, evaluation criteria that differ
 from one study to the next, and metrics that measure the accuracy of a prediction rather than the
 quality of the plan a clinic could deliver. **PortPy.AI**
-([NeurIPS 2026, Evaluations and Datasets Track](#citing-portpy)) tackles all three: a shared
+([NeurIPS 2026, Evaluations and Datasets Track](https://github.com/PortPy-Project/PortPy/releases/download/neurips2026-paper/NeurIPS_PortPy.pdf)) tackles all three: a shared
 public dataset with frozen train/validation/test splits, standardized clinical criteria for
 evaluation, and scoring of the *final deliverable plan* rather than the intermediate prediction.
 The figure above shows how its three tasks fit together. **Task 1** predicts the dose of each
@@ -271,14 +273,16 @@ at MSK and faster than the commercial solvers, is coming.
 
 ## Citing PortPy
 
-If PortPy or the PortPy.AI benchmark is useful in your research, please cite:
+If PortPy or the PortPy.AI benchmark is useful in your research, please cite our NeurIPS 2026 paper.
+The proceedings version is not out yet; a [preprint](https://github.com/PortPy-Project/PortPy/releases/download/neurips2026-paper/NeurIPS_PortPy.pdf) is available now.
 
 ```bibtex
 @inproceedings{jhanwar2026portpyai,
   title     = {PortPy.AI: A Benchmark for AI and Optimization in Cancer Radiotherapy Planning},
   author    = {Jhanwar, Gourav and Tefagh, Mojtaba and Huang, Qijie and Golkarieh, Alireza and Hong, Linda and Pham, Hai and Taasti, Vicki Trier and Tuomaala, Seppo and Magliari, Anthony and Folkerts, Michael and Zhou, Ying and Yang, Jie and Nadeem, Saad and Zarepisheh, Masoud},
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS), Evaluations and Datasets Track},
-  year      = {2026}
+  year      = {2026},
+  url       = {https://github.com/PortPy-Project/PortPy/releases/download/neurips2026-paper/NeurIPS_PortPy.pdf}
 }
 ```
 

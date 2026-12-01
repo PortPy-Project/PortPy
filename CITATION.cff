@@ -74,4 +74,5 @@ preferred-citation:
       given-names: Masoud
   collection-title: "Advances in Neural Information Processing Systems (NeurIPS), Evaluations and Datasets Track"
   year: 2026
-  notes: "To appear."
+  url: "https://github.com/PortPy-Project/PortPy/releases/download/neurips2026-paper/NeurIPS_PortPy.pdf"
+  notes: "To appear; a preprint is available at the URL."
