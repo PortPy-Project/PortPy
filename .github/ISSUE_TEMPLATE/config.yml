@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Documentation
-    url: https://portpy-project.github.io/portpy.github.io/
-    about: Installation, tutorials and FAQ.
+    url: https://github.com/PortPy-Project/PortPy#readme
+    about: Quickstart, installation and example notebooks.
   - name: Benchmark dataset on Hugging Face
     url: https://huggingface.co/datasets/PortPy-Project/PortPy_Dataset
     about: Browse and download patient data.

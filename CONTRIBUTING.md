@@ -13,7 +13,6 @@ PortPy-Project is organised as a **core repository** plus **extension repositori
 | [PortPy](https://github.com/PortPy-Project/PortPy) (this repo) | Core library, benchmark data access, reference algorithms, example notebooks |
 | [ECHO-VMAT](https://github.com/PortPy-Project/ECHO-VMAT) | Hierarchical (prioritized) automated VMAT planning |
 | [CompressRTP](https://github.com/PortPy-Project/CompressRTP) | Influence-matrix and fluence compression for fast optimization |
-| [portpy.github.io](https://github.com/PortPy-Project/portpy.github.io) | Documentation website |
 
 To keep the core lightweight, project-specific research code belongs in an extension
 repository. You can host it under the PortPy-Project organisation or on your own GitHub;
@@ -60,8 +59,7 @@ Notes:
    for classes, type hints and reStructuredText-style docstrings (`:param ...:`,
    `:return:`) as used throughout `portpy/photon/`.
 4. Add or update tests under `tests/` when you change behaviour.
-5. If you add a public method, make sure it is documented in its docstring; the website's
-   API reference is generated from docstrings.
+5. If you add a public method, make sure it is documented in its docstring.
 6. If you add or rename an example notebook, update the examples table in `README.md`
    and `examples/README.md`, and add a `.py` version under `examples/python_files/`.
 7. Describe *what* and *why* in the PR description, and link the related issue.

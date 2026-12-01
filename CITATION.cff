@@ -30,7 +30,7 @@ authors:
     affiliation: Memorial Sloan Kettering Cancer Center
     email: zarepism@mskcc.org
 repository-code: "https://github.com/PortPy-Project/PortPy"
-url: "https://portpy-project.github.io/portpy.github.io/"
+url: "https://github.com/PortPy-Project/PortPy"
 license: Apache-2.0
 license-url: "https://github.com/PortPy-Project/PortPy/blob/master/LICENSE.txt"
 keywords:

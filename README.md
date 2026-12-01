@@ -8,13 +8,11 @@
 <a href="https://pepy.tech/project/portpy"><img src="https://static.pepy.tech/personalized-badge/portpy?period=total&units=international_system&left_color=grey&right_color=blue&left_text=total%20downloads" alt="Total downloads"></a>
 <a href="https://pepy.tech/project/portpy"><img src="https://static.pepy.tech/personalized-badge/portpy?period=month&units=international_system&left_color=grey&right_color=blue&left_text=monthly%20downloads" alt="Monthly downloads"></a>
 <a href="https://github.com/PortPy-Project/PortPy/releases/download/neurips2026-paper/NeurIPS_PortPy.pdf"><img src="https://img.shields.io/badge/NeurIPS%202026-preprint%20PDF-b31b1b" alt="NeurIPS 2026 preprint (PDF)"></a>
-  <a href="https://portpy-project.github.io/portpy.github.io/"><img src="https://img.shields.io/badge/docs-website-4051b5" alt="Documentation"></a>
   <a href="https://huggingface.co/datasets/PortPy-Project/PortPy_Dataset"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-PortPy__Dataset-yellow" alt="Hugging Face dataset"></a>
    
 </p>
 
 <p align="center">
-  <a href="https://portpy-project.github.io/portpy.github.io/">Documentation</a> ·
   <a href="#quickstart">Quickstart</a> ·
   <a href="#examples">Examples</a> ·
   <a href="#portpyai-benchmark">PortPy.AI benchmark</a> ·
