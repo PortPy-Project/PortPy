@@ -60,4 +60,6 @@ jobs:
         env:
           TWINE_USERNAME: __token__
           TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
-        run: twine upload dist/*
+        # --skip-existing so a re-run, or a release cut without a version bump,
+        # does not fail with a bare 400: PyPI never accepts a filename twice.
+        run: twine upload --skip-existing dist/*

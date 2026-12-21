@@ -3,17 +3,8 @@
 All notable changes to PortPy are listed here. Full release notes are on the
 [GitHub Releases](https://github.com/PortPy-Project/PortPy/releases) page.
 
-## 1.2.1 — 2026-10
+## 1.2.2 — 2026-12-21
 
-- New `portpy.photon.imrt_scp` module: step-and-shoot IMRT with several apertures per beam via
-  column generation and sequential convex programming (`create_imrt_plan`,
-  `ImrtOptimizationColGen`, `ImrtScpOptimization`); example notebook `imrt_scp_tutorial.ipynb`.
-- New `imrt_global_optimal.ipynb`: deliverability-constrained MIP compared with leaf sequencing,
-  column generation and SCP.
-- Beamlet dose-prediction models reorganised; 3D ViT and Swin UNETR transformer baselines added.
-- `Evaluation.get_plan_score` (overall plan score from a scorecard); scorecard path fix.
-- Frozen benchmark data splits shipped in `portpy/config_files/data_splits/data_splits_default.json`
-  and loadable with `DataExplorer.load_config_data_splits`.
 - New `portpy.ai.evaluation` package holding the metric definitions used for the published
   dose-prediction results: `get_dose_mae`, `get_total_dose_mae` (total dose task) and
   `get_beamlet_dose_mae` (beamlet task). The beamlet test task
@@ -26,6 +17,23 @@ All notable changes to PortPy are listed here. Full release notes are on the
   produced on — while `True` keeps every beamlet inside the jaw. Pass `is_bev=True` for the previous
   behaviour. Note the stored `col` is a column index of the matrix built with this setting, so the
   influence matrix given to `build_predicted_influence_matrix_for_patient` must use the same value.
+- `beamletdose3d_dataset` carries `y_max` in each sample's `meta`, so a consumer can undo
+  `y_norm = y / y_max * 10` and report beamlet dose in Gy.
+- MAE section added to the total dose prediction example and notebook.
+- Two docstrings corrected: the MAE mask is `> 0`, not `> 5 Gy`, which is what the code has always
+  used.
+
+## 1.2.1 — 2026-12-01
+
+- New `portpy.photon.imrt_scp` module: step-and-shoot IMRT with several apertures per beam via
+  column generation and sequential convex programming (`create_imrt_plan`,
+  `ImrtOptimizationColGen`, `ImrtScpOptimization`); example notebook `imrt_scp_tutorial.ipynb`.
+- New `imrt_global_optimal.ipynb`: deliverability-constrained MIP compared with leaf sequencing,
+  column generation and SCP.
+- Beamlet dose-prediction models reorganised; 3D ViT and Swin UNETR transformer baselines added.
+- `Evaluation.get_plan_score` (overall plan score from a scorecard); scorecard path fix.
+- Frozen benchmark data splits shipped in `portpy/config_files/data_splits/data_splits_default.json`
+  and loadable with `DataExplorer.load_config_data_splits`.
 - Example notebook updates and independent bug fixes.
 
 ## 1.2.0 — 2026-08-17
