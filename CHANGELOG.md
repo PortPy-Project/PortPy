@@ -14,6 +14,18 @@ All notable changes to PortPy are listed here. Full release notes are on the
 - `Evaluation.get_plan_score` (overall plan score from a scorecard); scorecard path fix.
 - Frozen benchmark data splits shipped in `portpy/config_files/data_splits/data_splits_default.json`
   and loadable with `DataExplorer.load_config_data_splits`.
+- New `portpy.ai.evaluation` package holding the metric definitions used for the published
+  dose-prediction results: `get_dose_mae`, `get_total_dose_mae` (total dose task) and
+  `get_beamlet_dose_mae` (beamlet task). The beamlet test task
+  (`test_task="beamlet_dose_prediction"`) now also reports `mae_body`, the BODY-masked error in Gy,
+  per sample and per patient; the existing `mae` is unchanged, so `best_mae` checkpoint selection
+  is unaffected.
+- Behaviour change: `beamletdose_preprocess` now defaults to `is_bev=False`, where it previously
+  hardcoded `True`. `False` keeps the beamlets inside the PTV projection plus
+  `opt_beamlets_PTV_margin_mm` — the PortPy default, and the beamlet set the published results were
+  produced on — while `True` keeps every beamlet inside the jaw. Pass `is_bev=True` for the previous
+  behaviour. Note the stored `col` is a column index of the matrix built with this setting, so the
+  influence matrix given to `build_predicted_influence_matrix_for_patient` must use the same value.
 - Example notebook updates and independent bug fixes.
 
 ## 1.2.0 — 2026-08-17
