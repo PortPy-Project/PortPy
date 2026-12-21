@@ -221,7 +221,9 @@ class BeamletDose3DDataset(BaseDataset):
         # return x_patch, y_patch
         if self.transform:
             x_norm = self.transform(x_norm)
-        meta = {"patient_id": pid, "beam_id": bi, "col": int(item["col"]),
+        # y_max travels with the sample so a consumer can undo y_norm = y / y_max * 10
+        # and report dose in Gy without having to guess which grid produced the sample.
+        meta = {"patient_id": pid, "beam_id": bi, "col": int(item["col"]), "y_max": float(y_max),
                 "origin_xyz_mm": item["origin_xyz_mm"].astype(np.float32),
                 "spacing_xyz_mm": item["spacing_xyz_mm"].astype(np.float32),
                 "size_xyz": item["size_xyz"].astype(np.int16)

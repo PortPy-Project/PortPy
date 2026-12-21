@@ -164,7 +164,8 @@ def beamletdose_preprocess(
         grid="patient",
         bev_view_size_mm=(512.0, 128.0, 128.0),
         bev_out_size=(256, 64, 64),
-        gt_dose_interp="nearest"):
+        gt_dose_interp="nearest",
+        is_bev=False):
     """
     Write per-beamlet training samples for the beamlet dose model.
 
@@ -206,6 +207,13 @@ def beamletdose_preprocess(
         covers, which is blocky since they are coarser. ``'linear'`` / ``'bspline'``
         rebuild the dose on the lattice the optimization voxels lie on and resample
         once, giving a continuous target; use them for fresh data and a retrain.
+    :param is_bev: which beamlets to write a sample for. ``False`` (default) keeps the
+        beamlets inside the PTV projection plus ``opt_beamlets_PTV_margin_mm``, which is
+        the PortPy default and the set the published beamlet dose prediction results
+        were produced on. ``True`` keeps every beamlet inside the jaw. The stored
+        ``col`` is a column index of the matrix built with this setting, so the
+        influence matrix passed to ``build_predicted_influence_matrix_for_patient``
+        must be built with the same value or the columns will not line up.
     :return: None; samples are written under ``out_root``
 
     :Example:
@@ -307,7 +315,7 @@ def beamletdose_preprocess(
             body_cx_mm, body_cy_mm = get_body_center_xy_mm(structs, ct)
 
             beams = pp.Beams(data, beam_ids=beam_ids, load_inf_matrix_full=True)
-            inf_matrix = pp.InfluenceMatrix(ct=ct, structs=structs, beams=beams, is_full=True, is_bev=True)
+            inf_matrix = pp.InfluenceMatrix(ct=ct, structs=structs, beams=beams, is_full=True, is_bev=is_bev)
 
             # vox_coords = inf_matrix.get_voxel_coordinates()
             valid_1d = np.ones(inf_matrix.A.shape[0], dtype=np.float32)

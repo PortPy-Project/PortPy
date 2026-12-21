@@ -61,6 +61,7 @@ from portpy.ai.data import create_dataset
 from portpy.ai.models import create_model
 from portpy.ai.util.visualizer import save_images
 from portpy.ai.util import html
+from portpy.ai.evaluation import get_beamlet_dose_mae
 
 # Select the variable names of the npz images
 npy_out_fnames = ["CT2DOSE"]
@@ -254,6 +255,15 @@ def run_beamlet_dose_prediction_test(opt, dataset, model):
             try:
                 metrics = _calculate_metrics(model)
 
+                # The reported beamlet dose metric: BODY mask, in Gy. 'mae' above is
+                # masked by the dose support (target > 0) and is in normalized units --
+                # that is the training metric driving best_mae selection, not this one.
+                to_gy = float(data["meta"]["y_max"][0]) / 10.0
+                mae_body = get_beamlet_dose_mae(
+                    dose_ref=data["B"].numpy() * to_gy,
+                    dose_eval=model.fake_Dose.detach().cpu().numpy() * to_gy,
+                    body_mask=data["BODY"].numpy())
+
                 total_test_loss += metrics["loss"]
                 total_test_mae += metrics["mae"]
                 n_eval += 1
@@ -266,6 +276,7 @@ def run_beamlet_dose_prediction_test(opt, dataset, model):
                     "patient": patient_name,
                     "loss": metrics["loss"],
                     "mae": metrics["mae"],
+                    "mae_body": mae_body,
                     "r2": metrics["r2"],
                     "corr": metrics["corr"],
                     "nrmse": metrics["nrmse"],
@@ -276,6 +287,7 @@ def run_beamlet_dose_prediction_test(opt, dataset, model):
                     patient_metric_accum[patient_name] = {
                         "loss": [],
                         "mae": [],
+                        "mae_body": [],
                         "r2": [],
                         "corr": [],
                         "nrmse": [],
@@ -305,10 +317,11 @@ def run_beamlet_dose_prediction_test(opt, dataset, model):
         with open(sample_metrics_file, "w") as f:
             for row in per_sample_metrics:
                 f.write(
-                    "Sample: {}, Patient: {}, MAE: {}, R2: {}, Corr: {}, nRMSE: {}, Loss: {}\n".format(
+                    "Sample: {}, Patient: {}, MAE: {}, MAE_body_Gy: {}, R2: {}, Corr: {}, nRMSE: {}, Loss: {}\n".format(
                         row["sample"],
                         row["patient"],
                         row["mae"],
+                        row["mae_body"],
                         row["r2"],
                         row["corr"],
                         row["nrmse"],
@@ -321,9 +334,10 @@ def run_beamlet_dose_prediction_test(opt, dataset, model):
         with open(patient_metrics_file, "w") as f:
             for patient_name, vals in sorted(patient_metric_accum.items()):
                 f.write(
-                    "Patient: {}, MAE: {}, R2: {}, Corr: {}, nRMSE: {}, Loss: {}, NumSamples: {}\n".format(
+                    "Patient: {}, MAE: {}, MAE_body_Gy: {}, R2: {}, Corr: {}, nRMSE: {}, Loss: {}, NumSamples: {}\n".format(
                         patient_name,
                         np.nanmean(vals["mae"]),
+                        np.nanmean(vals["mae_body"]),
                         np.nanmean(vals["r2"]),
                         np.nanmean(vals["corr"]),
                         np.nanmean(vals["nrmse"]),
@@ -331,6 +345,14 @@ def run_beamlet_dose_prediction_test(opt, dataset, model):
                         len(vals["mae"]),
                     )
                 )
+
+        # The reported figure for this task: patients are averaged first, then the mean
+        # and spread are taken across patients.
+        per_patient = np.array([np.nanmean(v["mae_body"]) for v in patient_metric_accum.values()])
+        print("Beamlet dose MAE (BODY mask, Gy): {:.6f} +- {:.6f} over {} patients".format(
+            per_patient.mean(),
+            per_patient.std(ddof=1) if per_patient.size > 1 else 0.0,
+            per_patient.size))
     else:
         print("No GT available. No metrics were saved.")
 

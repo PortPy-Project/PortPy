@@ -292,7 +292,7 @@ class DosePrediction3DModel(BaseModel):
           1) use BODY mask if available, otherwise CT-based surrogate
           2) compute GT D97 inside PTV
           3) scale pred and gt by prescription / D97_GT
-          4) average absolute error only on BODY ∩ (pred>5 Gy or gt>5 Gy)
+          4) average absolute error only on BODY ∩ (pred>0 Gy or gt>0 Gy)
         """
         pred = self.fake_Dose
         gt = self.real_Dose

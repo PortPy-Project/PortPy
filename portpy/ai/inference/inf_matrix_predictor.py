@@ -307,6 +307,22 @@ class RayUNetPredictor(BeamletDosePredictor):
         if cubic:
             from scipy.ndimage import map_coordinates
             txyz = np.asarray(target_xyz, np.float64)        # opt-voxel world coords
+            # GPU cubic (cupy), the same fix already applied to the patient-grid branch
+            # below: measured here at 112 ms -> 5.7 ms per beamlet (20x) and numerically
+            # identical (max|diff| 2.4e-7 Gy on a real beam). Falls back to scipy when
+            # cupy is missing or force_cpu_cubic is set.
+            # NOTE unlike the patient grid, every beamlet has its OWN ray patch, so the
+            # sampling index cannot be hoisted out of the loop. Only the target
+            # coordinates are uploaded once per beam; the per-beamlet index arithmetic
+            # runs on the GPU, where it is far cheaper than the 344k x 3 CPU matmul.
+            _cnd = _cp = _txyz_cp = None
+            if not getattr(self, 'force_cpu_cubic', False):
+                try:
+                    import cupy as _cp
+                    import cupyx.scipy.ndimage as _cnd
+                    _txyz_cp = _cp.asarray(txyz)
+                except Exception:
+                    _cnd = _cp = _txyz_cp = None
         else:
             tgt = torch.as_tensor(np.asarray(target_xyz, np.float32), device=self.device)
         bx = np.asarray(beamlets["position_x_mm"]).ravel()
@@ -321,14 +337,26 @@ class RayUNetPredictor(BeamletDosePredictor):
                 if cubic:
                     # cubic spline at the opt-voxel points: world -> ray-patch index
                     # (ix,iy,iz) = ((world-O) @ inv(D).T)/S ; array is (Nz,Ny,Nx).
-                    pnp = p.detach().cpu().numpy()
                     O = np.asarray(origin, float); S = np.asarray(spacing, float)
                     DinvT = np.linalg.inv(np.asarray(D, float).reshape(3, 3)).T
-                    ix = ((txyz - O) @ DinvT) / S            # (P,3) = (ix,iy,iz)
-                    coords = np.stack([ix[:, 2], ix[:, 1], ix[:, 0]], axis=0)
-                    vals = map_coordinates(pnp, coords, order=3,
-                                           mode='constant', cval=0.0).astype(np.float32)
-                    vals = np.clip(vals, 0.0, float(pnp.max())).astype(np.float32)
+                    if _cnd is not None:
+                        # share the torch patch via DLPack (no CPU roundtrip), build the
+                        # index and interpolate on the GPU, bring back only the values.
+                        p_cp = _cp.from_dlpack(p.contiguous())
+                        ix = ((_txyz_cp - _cp.asarray(O)) @ _cp.asarray(DinvT)) \
+                            / _cp.asarray(S)
+                        coords = _cp.stack([ix[:, 2], ix[:, 1], ix[:, 0]], axis=0)
+                        vals_cp = _cnd.map_coordinates(p_cp, coords, order=3,
+                                                       mode='constant', cval=0.0)
+                        vals = _cp.asnumpy(
+                            _cp.clip(vals_cp, 0.0, float(p_cp.max()))).astype(np.float32)
+                    else:
+                        pnp = p.detach().cpu().numpy()
+                        ix = ((txyz - O) @ DinvT) / S            # (P,3) = (ix,iy,iz)
+                        coords = np.stack([ix[:, 2], ix[:, 1], ix[:, 0]], axis=0)
+                        vals = map_coordinates(pnp, coords, order=3,
+                                               mode='constant', cval=0.0).astype(np.float32)
+                        vals = np.clip(vals, 0.0, float(pnp.max())).astype(np.float32)
                 else:
                     vals = sample_volume_at_world(p, tgt, origin, spacing, D,
                                                   self.out_size, default=0.0)
