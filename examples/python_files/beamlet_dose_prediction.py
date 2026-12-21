@@ -127,7 +127,6 @@ test_options = {
 
 test(test_options)
 
-
 # -----------------------------
 # 4. Infer A_pred for one patient
 # -----------------------------

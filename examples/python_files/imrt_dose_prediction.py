@@ -266,3 +266,15 @@ pred_score, pred_df = pp.Evaluation.get_plan_score(
 print("GT total score  :", gt_score)
 print("Pred total score:", pred_score)
 print(pred_df[["Structure", "MetricType", "MetricValue", "Score", "Status"]])
+
+#### Dose prediction accuracy (MAE) #####
+
+# Accuracy of the predicted dose itself, using the metric reported for the total dose prediction task.
+# Both doses are first scaled by prescription / D97 of the reference dose in the PTV
+from portpy.ai.evaluation import get_total_dose_mae
+
+mae_gy = get_total_dose_mae(dose_ref=planner_dose_3d, dose_eval=pred_dose,
+                            body_mask=structs.get_structure_mask_3d('BODY'),
+                            ptv_mask=structs.get_structure_mask_3d('PTV'),
+                            prescription_gy=60.0)
+print("MAE predicted vs reference dose (Gy):", mae_gy)
